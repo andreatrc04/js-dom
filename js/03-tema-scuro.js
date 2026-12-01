@@ -3,13 +3,19 @@
 
 // # I dati: sono già pronti, non cambiarli.
 // I dati sono già nella pagina.
+function impostaTemaScuro() {
+  corpoPagina.classList.toggle("tema-scuro")
+  if (corpoPagina.classList.contains("tema-scuro")) {
+    pulsanteTemaScuro.innerText = "Tema chiaro";
+  } else {
+    pulsanteTemaScuro.innerText = "Tema scuro";
+  }
 
-/*
-  STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
-*/
+}
 
-// # Il tuo codice
+const corpoPagina = document.querySelector("body");
+const pulsanteTemaScuro = document.getElementById("pulsante-tema");
+pulsanteTemaScuro.addEventListener("click", impostaTemaScuro);
+
+
 

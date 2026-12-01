@@ -4,13 +4,7 @@
 // # I dati: sono già pronti, non cambiarli.
 const nomeNegozio = 'Libreria Pagine Sparse';
 const orarioApertura = '9:30';
-
-/*
-  STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
-*/
-
-// # Il tuo codice
-
+const nome = document.getElementById("nome-negozio");
+nome.innerText = nomeNegozio;
+const messaggio = document.getElementById("messaggio-benvenuto");
+messaggio.innerHTML = `oggi apriamo alle <strong> ${orarioApertura}</strong>`;

@@ -4,12 +4,21 @@
 // # I dati: sono già pronti, non cambiarli.
 // I dati sono già nella pagina. Le due immagini sono nella cartella img.
 
-/*
-  STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
-*/
-
-// # Il tuo codice
-
+function accendiLampadina() {
+  if (statoLuce === "Spenta") {
+    fotoLampadina.src = "img/lampadina-accesa.svg";
+    fotoLampadina.alt = "Lampadina accesa";
+    pulsanteLampadina.innerText = "Spegni";
+    statoLuce = "Accesa"
+  } else {
+    pulsanteLampadina.innerText = "Accendi";
+    fotoLampadina.src = "img/lampadina-spenta.svg";
+    fotoLampadina.alt = "Lampadina spenta";
+    pulsanteLampadina.innerText = "Accendi";
+    statoLuce = "Spenta"
+  }
+}
+let statoLuce = "Spenta";
+const fotoLampadina = document.querySelector("img");
+const pulsanteLampadina = document.getElementById("pulsante-luce");
+pulsanteLampadina.addEventListener("click", accendiLampadina);

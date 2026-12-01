@@ -8,13 +8,26 @@ const listinoFrutta = [
   { nome: 'Cachi', prezzoAlChilo: 3 },
   { nome: 'Melograni', prezzoAlChilo: 4.5 },
 ];
-
-/*
-  STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
-*/
-
-// # Il tuo codice
-
+const campoFrutto = document.getElementById("campo-frutto");
+const formAggiungiAlCarrello = document.getElementById("modulo-carrello");
+const messaggioErrore = document.getElementById("messaggio-errore");
+const campochili = document.getElementById("campo-chili");
+const totaleCarrello = document.getElementById("totale-carrello");
+const listaCarrello = document.getElementById("lista-carrello");
+let opzioneProdotti = "";
+listinoFrutta.forEach((frutto) => {
+  opzioneProdotti += `<option value="${frutto.nome}">${frutto.nome} (${frutto.prezzoAlChilo.toFixed(2)} €)</option>`
+})
+campoFrutto.innerHTML = opzioneProdotti;
+formAggiungiAlCarrello.addEventListener("submit", (aggiungiAlCarrello) => {
+  aggiungiAlCarrello.preventDefault();
+  if (parseInt(campochili.value) < 1 || isNaN(parseInt(campochili.value)) || parseInt(campochili.value) === "") {
+    messaggioErrore.innerHTML = "Scrivi quanti chili, da 1 in su";
+  } else {
+    const fruttoSelezionato = listinoFrutta.find((frutto) => frutto.nome === campoFrutto.value);
+    listaCarrello.innerHTML += `<li>${fruttoSelezionato.nome}, ${campochili.value} Kg: ${fruttoSelezionato.prezzoAlChilo.toFixed(2)} €</li>`;
+    messaggioErrore.innerHTML = "";
+    totaleCarrello.innerHTML =  (parseFloat(totaleCarrello.innerHTML) + fruttoSelezionato.prezzoAlChilo * parseFloat(campochili.value)).toFixed(2) + " €";
+  }
+})
+ 

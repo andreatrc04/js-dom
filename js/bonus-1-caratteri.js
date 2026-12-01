@@ -3,14 +3,21 @@
 
 // # I dati: sono già pronti, non cambiarli.
 // I dati sono già nella pagina.
+function contaCaratteri(){
+    const caratteriDigitati = campoCommento.value;
+    const totaleCaratteriDigitati = caratteriDigitati.length;
+    caratteriRimasti = massimoCaratteri - totaleCaratteriDigitati;
+    if(caratteriRimasti>=0){
+        caratteriRimanenti.classList.remove("esaurito");
+        caratteriRimanenti.innerText = caratteriRimasti;
+    }else{
+        caratteriRimanenti.classList.add("esaurito");
+        caratteriRimanenti.innerText = caratteriRimasti;
+    }
+}
 const massimoCaratteri = 140;
+let caratteriRimasti = 140; 
+const caratteriRimanenti = document.getElementById("caratteri-rimanenti");
+const campoCommento = document.getElementById("campo-commento");
 
-/*
-  STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
-*/
-
-// # Il tuo codice
-
+campoCommento.addEventListener("input", contaCaratteri);

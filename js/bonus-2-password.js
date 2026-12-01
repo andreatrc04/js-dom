@@ -3,13 +3,16 @@
 
 // # I dati: sono già pronti, non cambiarli.
 // I dati sono già nella pagina.
+function mostraPassword(){
+  if(pulsanteMostra.innerText==="Mostra"){
+    pulsanteMostra.innerText = "Nascondi";
+    campoPassword.type = "text";
+  }else{
+    pulsanteMostra.innerText = "Mostra";
+    campoPassword.type = "password";
+  }
+}
 
-/*
-  STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
-*/
-
-// # Il tuo codice
-
+const campoPassword = document.getElementById("campo-password");
+const pulsanteMostra = document.getElementById("pulsante-mostra");
+pulsanteMostra.addEventListener("click", mostraPassword);
