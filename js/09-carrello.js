@@ -16,7 +16,7 @@ const totaleCarrello = document.getElementById("totale-carrello");
 const listaCarrello = document.getElementById("lista-carrello");
 let opzioneProdotti = "";
 listinoFrutta.forEach((frutto) => {
-  opzioneProdotti += `<option value="${frutto.nome}">${frutto.nome} (${frutto.prezzoAlChilo.toFixed(2)} €)</option>`
+  opzioneProdotti += `<option value="${frutto.nome}">${frutto.nome} (${frutto.prezzoAlChilo.toFixed(2)} €/kg)</option>`
 })
 campoFrutto.innerHTML = opzioneProdotti;
 formAggiungiAlCarrello.addEventListener("submit", (aggiungiAlCarrello) => {
@@ -25,7 +25,7 @@ formAggiungiAlCarrello.addEventListener("submit", (aggiungiAlCarrello) => {
     messaggioErrore.innerHTML = "Scrivi quanti chili, da 1 in su";
   } else {
     const fruttoSelezionato = listinoFrutta.find((frutto) => frutto.nome === campoFrutto.value);
-    listaCarrello.innerHTML += `<li>${fruttoSelezionato.nome}, ${campochili.value} Kg: ${fruttoSelezionato.prezzoAlChilo.toFixed(2)} €</li>`;
+    listaCarrello.innerHTML += `<li>${fruttoSelezionato.nome}, ${campochili.value} kg: ${(fruttoSelezionato.prezzoAlChilo * parseFloat(campochili.value)).toFixed(2)} €</li>`;
     messaggioErrore.innerHTML = "";
     totaleCarrello.innerHTML =  (parseFloat(totaleCarrello.innerHTML) + fruttoSelezionato.prezzoAlChilo * parseFloat(campochili.value)).toFixed(2) + " €";
   }

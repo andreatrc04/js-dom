@@ -7,4 +7,4 @@ const orarioApertura = '9:30';
 const nome = document.getElementById("nome-negozio");
 nome.innerText = nomeNegozio;
 const messaggio = document.getElementById("messaggio-benvenuto");
-messaggio.innerHTML = `oggi apriamo alle <strong> ${orarioApertura}</strong>`;
+messaggio.innerHTML = `Oggi apriamo alle <strong> ${orarioApertura}</strong>`;

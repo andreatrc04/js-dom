@@ -11,5 +11,5 @@ braniPlaylist.forEach((brano) => {
 
 });
 listaBrani.innerHTML = lista;
-quantiBraniSono.innerText = `${braniPlaylist.length} Brani`;
+quantiBraniSono.innerText = `${braniPlaylist.length} brani`;
 
